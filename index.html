@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>amalyot</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <header
+      class="max-w-[1940px] h-[70px] md:h-[110px] mx-auto flex items-center justify-between px-4 md:px-0 relative"
+    >
+      <div class="flex items-center justify-between w-full lg:w-auto">
+        <img
+          src="./imgs/logo black.svg"
+          alt="Logo"
+          class="h-[40px] md:h-[62px] md:mt-[24px]"
+        />
+
+        <button id="menu-open" class="lg:hidden p-2">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M5 8H27M5 16H21M5 24H27"
+              stroke="#D9B77A"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="hidden lg:flex gap-[24px] mt-[44px] ml-[60px]">
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          Главная
+        </li>
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          О нас
+        </li>
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          Каталог
+        </li>
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          Отзывы
+        </li>
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          Доставка и оплата
+        </li>
+        <li
+          class="font-inter font-normal text-[16px] leading-[125%] tracking-[-0.02em] hover:text-[#C3974C] cursor-pointer transition-colors"
+        >
+          Контакты
+        </li>
+      </ul>
+
+      <div
+        class="hidden xl:block max-w-[400px] 2xl:max-w-[920px] mt-[32px] mx-auto px-4"
+      >
+        <div
+          class="flex items-center bg-[#FBF6EE] border-2 border-[#D9B77A] rounded-[28px] px-6 py-1"
+        >
+          <input
+            type="text"
+            placeholder="Найдите все, что вам нужно"
+            class="bg-transparent font-inter text-[14px] text-[#D9B77A] placeholder-[#D9B77A] outline-none w-full"
+          />
+          <button
+            class="ml-4 w-[40px] h-[40px] bg-[#D9B77A] rounded-[16px] flex items-center justify-center shrink-0"
+          >
+            <img
+              src="./imgs/Frame 1000006495.png"
+              alt="Search"
+              class="w-5 h-5"
+            />
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="hidden lg:flex items-center gap-[10px] mt-[32px] ml-auto pr-[20px]"
+      >
+        <img
+          src="./imgs/Frame 134014.png"
+          alt="Icon 1"
+          class="h-[47px] cursor-pointer"
+        />
+        <img
+          src="./imgs/Frame 134015.png"
+          alt="Icon 2"
+          class="h-[47px] cursor-pointer"
+        />
+        <img
+          src="./imgs/btn.png"
+          alt="Button"
+          class="h-[47px] cursor-pointer"
+        />
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="fixed inset-0 bg-white z-[100] p-4 flex flex-col translate-x-full transition-transform duration-300 lg:hidden overflow-y-auto"
+      >
+        <div class="flex justify-between items-start mb-8">
+          <img src="./imgs/logo black.svg" alt="Logo" class="h-[40px]" />
+          <button id="menu-close" class="p-2">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path
+                d="M8 8L24 24M8 24L24 8"
+                stroke="#D9B77A"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex gap-3 mb-6">
+          <div
+            class="w-16 h-14 bg-[#D9B77A]/40 rounded-xl flex items-center justify-center"
+          >
+            <img src="./imgs/Frame 134014.png" class="h-6 opacity-60" />
+          </div>
+          <div
+            class="w-16 h-14 bg-[#D9B77A]/40 rounded-xl flex items-center justify-center"
+          >
+            <img src="./imgs/Frame 134015.png" class="h-6 opacity-60" />
+          </div>
+          <button
+            class="flex-1 bg-[#D9B77A] text-white rounded-xl font-inter font-medium text-lg"
+          >
+            Вход
+          </button>
+        </div>
+
+        <div
+          class="flex items-center border border-[#D9B77A] rounded-2xl px-4 py-3 mb-10"
+        >
+          <input
+            type="text"
+            placeholder="Найдите все, что вам нужно"
+            class="flex-1 outline-none text-[#D9B77A] placeholder-[#D9B77A] text-sm"
+          />
+          <div class="bg-[#D9B77A]/50 p-2 rounded-lg">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="text-white"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-4 gap-y-10 mb-10">
+          <div>
+            <h3 class="font-bold text-xl mb-4">Продукция</h3>
+            <ul class="space-y-3 text-gray-500">
+              <li>Силовые кабели</li>
+              <li>Контрольные кабели</li>
+              <li>Специализированные кабели</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-4">&nbsp;</h3>
+            <ul class="space-y-3 text-gray-500">
+              <li>Кабели для энергетики</li>
+              <li>Транспортные кабели</li>
+              <li>Строительные кабели</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-4">Компания</h3>
+            <ul class="space-y-3 text-gray-500">
+              <li>О нас</li>
+              <li>Отзывы</li>
+              <li>Контакты</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-4">Социальные сети</h3>
+            <ul class="space-y-3 text-gray-500">
+              <li>ВКонтакте</li>
+              <li>WhatsApp*</li>
+              <li>Instagram*</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-6 mb-10 border-t pt-10">
+          <div>
+            <p class="text-xl font-medium mb-2">Телефон</p>
+            <a
+              href="tel:+79454344343"
+              class="text-xl font-bold border-b border-black"
+              >+7 945 434-43-43</a
+            >
+          </div>
+          <div>
+            <p class="text-xl font-medium mb-2">Почта поддержки:</p>
+            <a
+              href="mailto:info@geniuselectro.ru"
+              class="text-xl font-bold border-b border-black"
+              >info@geniuselectro.ru</a
+            >
+          </div>
+        </div>
+
+        <p class="mt-auto text-gray-400 text-sm text-center">
+          © 2025 Гениус Электро. Все права защищены.
+        </p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section
+        class="max-w-[1340px] w-[95%] min-h-[400px] md:h-[761px] bg-[url('./imgs/nimadir.png')] bg-cover bg-center rounded-2xl md:rounded-3xl mx-auto mt-[20px] md:mt-[35px] relative overflow-hidden"
+      >
+        <div class="absolute inset-0 bg-black/30 md:bg-transparent"></div>
+
+        <div
+          class="relative h-full flex flex-col items-center justify-center pt-10 pb-10 px-4 md:pt-[241px]"
+        >
+          <p
+            class="text-[#FFFFFFCC] md:text-[#FFFFFF66] text-xs md:text-base mb-2 md:mb-0"
+          >
+            Работаем с 2015 года
+          </p>
+
+          <h1
+            class="text-[28px] sm:text-[40px] md:text-[65px] text-white font-bold leading-tight max-w-[882px] text-center mb-6 md:mb-0"
+          >
+            Конструкторское бюро кабельной продукции
+          </h1>
+
+          <div class="w-full max-w-[520px] mt-[20px] md:mt-[32px]">
+            <div class="relative">
+              <div
+                class="absolute inset-0 bg-[url('/imgs/fon.jpg')] bg-cover bg-center rounded-[28px] opacity-20 md:opacity-100"
+              ></div>
+
+              <div
+                class="relative flex items-center bg-[#FBF6EE]/90 md:bg-[#FBF6EE]/80 border-2 border-[#D9B77A] rounded-full md:rounded-[28px] px-4 md:px-6 py-1.5 md:py-2"
+              >
+                <input
+                  type="text"
+                  placeholder="Найдите все..."
+                  class="flex-1 bg-transparent font-inter text-sm md:text-[16px] text-[#272727] md:text-[#D9B77A] placeholder-[#D9B77A] outline-none"
+                />
+                <button
+                  class="ml-2 w-[40px] h-[40px] md:w-[48px] md:h-[48px] bg-[#D9B77A] rounded-xl md:rounded-[16px] flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+                >
+                  <img
+                    src="./imgs/Frame 1000006495.png"
+                    alt="search icon"
+                    class="w-5 h-5 md:w-auto"
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="maxw-w-[1440px] h-[84px]">
+        <h2
+          class="text-[#272727] text-[32px] max-w-[527px] text-center mx-auto mt-[100px]"
+        >
+          Кабельно-проводниковые изделия для любых задач
+        </h2>
+      </section>
+
+      <section
+        class="max-w-7xl mb-[50px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4"
+      >
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/c06b7157cc303f7388f0e09bc36a34c6fbf1c4da (1).png"
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/e868afd8c890cf2e1842af4dc0c43f0936a12520.png  "
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer  hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/image 9.png"
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer  hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/image 10.png"
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer  hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/image 11.png"
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer  hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#EFEFEFCC] rounded-lg overflow-hidden">
+          <img
+            src="./imgs/0f2178d432e37ec028517850ee6b1409c7591ce6.png"
+            alt="Силовые кабели"
+            class="w-full h-48 object-cover"
+          />
+          <div class="p-6">
+            <h3 class="text-[#272727] text-xl font-semibold mb-4">
+              Силовые кабели
+            </h3>
+            <p class="text-[#272727] text-sm mb-6">
+              Кабели для энергетических систем и промышленного оборудования с
+              высокой надёжностью и износостойкостью
+            </p>
+            <button
+              class="w-full bg-[#272727] cursor-pointer  hover:bg-[#C3974C] text-white text-lg rounded-xl h-[52px] transition-colors duration-300"
+            >
+              Перейти в каталог
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-[144] mt-[50px] h-[571px]">
+        <h3 class="text-[35px] mt-[100px] text-[#272727] text-center">
+          Новые поступления
+        </h3>
+
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Product 1 -->
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 p-4 relative"
+            >
+              <span
+                class="inline-flex items-center justify-center px-6 py-2 bg-[#F8F1E5] text-[#C9A66B] text-lg font-normal rounded-2xl border border-[#E8DCC4]"
+              >
+                Новинка
+              </span>
+
+              <button class="rounded-full">
+                <img
+                  src="./imgs/Frame 1000006076.png"
+                  alt=""
+                  class="ml-[100px] mt-[20px]"
+                />
+              </button>
+
+              <div class="flex justify-center items-center h-48 mb-4">
+                <img
+                  src="./imgs/image 61.png"
+                  alt="Kabel"
+                  class="max-h-full object-contain"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-gray-500 text-sm">LC1-C5E04-157</p>
+                <h3
+                  class="text-[#272727] font-medium text-sm h-12 overflow-hidden"
+                >
+                  ITK Витая пара U/UTP 5E 4x2x0,52 нг(A)-FRLSоранж. (305м)
+                </h3>
+
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-[#D8C19A]"
+                    >67 700,00 ₽</span
+                  >
+                  <span class="text-gray-500 text-sm">/ шт</span>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3">
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg overflow-hidden"
+                  >
+                    <button
+                      class="decrement-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M20 12H4"
+                        ></path>
+                      </svg>
+                    </button>
+                    <input
+                      type="text"
+                      value="1"
+                      readonly
+                      class="quantity-input w-12 text-center border-x border-gray-300 py-2 text-sm"
+                    />
+                    <button
+                      class="increment-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 4v16m8-8H4"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button
+                    class="add-to-cart flex-1 bg-[#C3974C] text-[#272727] font-medium py-2 px-4 rounded-lg transition-colors"
+                  >
+                    В корзину
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 p-4 relative"
+            >
+              <span
+                class="inline-flex items-center justify-center px-6 py-2 bg-[#F8F1E5] text-[#C9A66B] text-lg font-normal rounded-2xl border border-[#E8DCC4]"
+              >
+                Новинка
+              </span>
+
+              <button class="rounded-full">
+                <img
+                  src="./imgs/Frame 1000006076.png"
+                  alt=""
+                  class="ml-[100px] mt-[20px]"
+                />
+              </button>
+
+              <div class="flex justify-center items-center h-48 mb-4">
+                <img
+                  src="./imgs/image 58.png"
+                  alt="Kabel"
+                  class="max-h-full object-contain"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-gray-500 text-sm">LC1-C5E04-121</p>
+                <h3
+                  class="text-[#272727] font-medium text-sm h-12 overflow-hidden"
+                >
+                  IEK ITK Кабель связи витая пара U/UTP, кат.5E 4x2х24AWG solid,
+                  LSZH, 305м, серый
+                </h3>
+
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-[#D8C19A]"
+                    >17 700,00 ₽</span
+                  >
+                  <span class="text-gray-500 text-sm">/ шт</span>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3">
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg overflow-hidden"
+                  >
+                    <button
+                      class="decrement-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M20 12H4"
+                        ></path>
+                      </svg>
+                    </button>
+                    <input
+                      type="text"
+                      value="1"
+                      readonly
+                      class="quantity-input w-12 text-center border-x border-gray-300 py-2 text-sm"
+                    />
+                    <button
+                      class="increment-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 4v16m8-8H4"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button
+                    class="add-to-cart flex-1 bg-[#C3974C] text-[#272727] font-medium py-2 px-4 rounded-lg transition-colors"
+                  >
+                    В корзину
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 p-4 relative"
+            >
+              <span
+                class="inline-flex items-center justify-center px-6 py-2 bg-[#F8F1E5] text-[#C9A66B] text-lg font-normal rounded-2xl border border-[#E8DCC4]"
+              >
+                Новинка
+              </span>
+
+              <button class="rounded-full">
+                <img
+                  src="./imgs/Frame 1000006076.png"
+                  alt=""
+                  class="ml-[100px] mt-[20px]"
+                />
+              </button>
+
+              <div class="flex justify-center items-center h-48 mb-4">
+                <img
+                  src="./imgs/image 58.png"
+                  alt="Kabel"
+                  class="max-h-full object-contain"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-gray-500 text-sm">LC1-C5E04-111-100</p>
+                <h3
+                  class="text-[#272727] font-medium text-sm h-12 overflow-hidden"
+                >
+                  IEK ITK Каб. в. п. U/UTP кат. 5E 4х2х24AWG solid PVC серый
+                  100м
+                </h3>
+
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-[#D8C19A]">65,70 ₽</span>
+                  <span class="text-gray-500 text-sm">/ шт</span>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3">
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg overflow-hidden"
+                  >
+                    <button
+                      class="decrement-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M20 12H4"
+                        ></path>
+                      </svg>
+                    </button>
+                    <input
+                      type="text"
+                      value="1"
+                      readonly
+                      class="quantity-input w-12 text-center border-x border-gray-300 py-2 text-sm"
+                    />
+                    <button
+                      class="increment-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 4v16m8-8H4"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button
+                    class="add-to-cart flex-1 bg-[#C3974C] text-[#272727] font-medium py-2 px-4 rounded-lg transition-colors"
+                  >
+                    В корзину
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 p-4 relative"
+            >
+              <span
+                class="inline-flex items-center justify-center px-6 py-2 bg-[#F8F1E5] text-[#C9A66B] text-lg font-normal rounded-2xl border border-[#E8DCC4]"
+              >
+                Новинка
+              </span>
+
+              <button class="rounded-full">
+                <img
+                  src="./imgs/Frame 1000006076.png"
+                  alt=""
+                  class="ml-[100px] mt-[20px]"
+                />
+              </button>
+
+              <div class="flex justify-center items-center h-48 mb-4">
+                <img
+                  src="./imgs/image 60.png"
+                  alt="Kabel"
+                  class="max-h-full object-contain"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-gray-500 text-sm">LC1-C5E04-113</p>
+                <h3
+                  class="text-[#272727] font-medium text-sm h-12 overflow-hidden"
+                >
+                  IEK ITK Витая пара U/UTP категории 5E 4х2х24AWG PVC синий
+                  (305м)
+                </h3>
+
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-[#D8C19A]"
+                    >17 700,00 ₽</span
+                  >
+                  <span class="text-gray-500 text-sm">/ шт</span>
+                </div>
+
+                <div class="flex items-center gap-2 pt-3">
+                  <div
+                    class="flex items-center border border-gray-300 rounded-lg overflow-hidden"
+                  >
+                    <button
+                      class="decrement-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M20 12H4"
+                        ></path>
+                      </svg>
+                    </button>
+                    <input
+                      type="text"
+                      value="1"
+                      readonly
+                      class="quantity-input w-12 text-center border-x border-gray-300 py-2 text-sm"
+                    />
+                    <button
+                      class="increment-btn p-2 hover:bg-gray-100 transition-colors"
+                    >
+                      <svg
+                        class="w-4 h-4 text-gray-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M12 4v16m8-8H4"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button
+                    class="add-to-cart flex-1 bg-[#C3974C] text-[#272727] font-medium py-2 px-4 rounded-lg transition-colors"
+                  >
+                    В корзину
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script src="./javascript/app.js"></script>
+      </section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <script src="./javascript/app.js"></script>
+  </body>
+</html>
+  
